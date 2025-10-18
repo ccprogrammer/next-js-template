@@ -27,6 +27,12 @@ export function Header() {
             >
               Todos
             </Link>
+            <Link
+              href="/components-demo"
+              className="transition-colors hover:text-white text-gray-400 font-medium"
+            >
+              Components Demo
+            </Link>
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">

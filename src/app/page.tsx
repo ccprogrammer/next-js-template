@@ -62,6 +62,11 @@ export default function Home() {
               </Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
+              <Link href="/components-demo">
+                View Components
+              </Link>
+            </Button>
+            <Button variant="ghost" size="lg" asChild>
               <Link href="https://github.com" target="_blank" rel="noopener noreferrer">
                 View on GitHub
               </Link>
