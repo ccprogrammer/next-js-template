@@ -24,6 +24,7 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/
 import { Skeleton } from "@/components/ui/skeleton"
 import { Separator } from "@/components/ui/separator"
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command"
+import { CommandPalette } from "@/components/ui/command-palette"
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@/components/ui/table"
 import { Drawer, DrawerHeader, DrawerTitle, DrawerDescription, DrawerContent, DrawerFooter, DrawerClose } from "@/components/ui/drawer"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
@@ -74,21 +75,88 @@ export default function ComponentsDemo() {
     { id: 3, name: "Bob Johnson", email: "bob@example.com", status: "Active" },
   ]
 
+  const commandPaletteItems = [
+    {
+      id: "calendar",
+      label: "Calendar",
+      description: "View and manage your calendar",
+      icon: "📅",
+      group: "Applications",
+      onSelect: () => console.log("Calendar selected"),
+    },
+    {
+      id: "search-emoji",
+      label: "Search Emoji",
+      description: "Find and insert emojis",
+      icon: "😀",
+      group: "Applications",
+      onSelect: () => console.log("Search Emoji selected"),
+    },
+    {
+      id: "calculator",
+      label: "Calculator",
+      description: "Perform calculations",
+      icon: "🧮",
+      group: "Applications",
+      onSelect: () => console.log("Calculator selected"),
+    },
+    {
+      id: "profile",
+      label: "Profile",
+      description: "View and edit your profile",
+      icon: "👤",
+      group: "Settings",
+      onSelect: () => console.log("Profile selected"),
+    },
+    {
+      id: "billing",
+      label: "Billing",
+      description: "Manage your subscription",
+      icon: "💳",
+      group: "Settings",
+      onSelect: () => console.log("Billing selected"),
+    },
+    {
+      id: "settings",
+      label: "Settings",
+      description: "Configure application settings",
+      icon: "⚙️",
+      group: "Settings",
+      onSelect: () => console.log("Settings selected"),
+    },
+    {
+      id: "theme-dark",
+      label: "Dark Theme",
+      description: "Switch to dark mode",
+      icon: "🌙",
+      group: "Appearance",
+      onSelect: () => console.log("Dark theme selected"),
+    },
+    {
+      id: "theme-light",
+      label: "Light Theme",
+      description: "Switch to light mode",
+      icon: "☀️",
+      group: "Appearance",
+      onSelect: () => console.log("Light theme selected"),
+    },
+  ]
+
   return (
     <div className="min-h-screen bg-black text-white">
       <div className="container mx-auto px-4 py-8 space-y-12">
         {/* Hero Section */}
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold mb-6 bg-gradient-to-r from-green-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+        <div className="text-center mb-16 animate-slide-in-top">
+          <h1 className="text-5xl font-bold mb-6 bg-gradient-to-r from-green-400 via-blue-400 to-purple-400 bg-clip-text text-transparent animate-pulse-glow">
             UI Components Showcase
           </h1>
-          <p className="text-gray-400 text-xl max-w-3xl mx-auto">
+          <p className="text-gray-400 text-xl max-w-3xl mx-auto animate-slide-in-bottom">
             A comprehensive collection of modern, accessible, and beautifully designed UI components built with React and Tailwind CSS
           </p>
         </div>
 
         {/* Navigation Components */}
-        <Card className="border-green-500/20">
+        <Card className="border-green-500/20 animate-slide-in-left">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <span className="text-green-400">🧭</span>
@@ -145,7 +213,7 @@ export default function ComponentsDemo() {
         </Card>
 
         {/* Search & Command Components */}
-        <Card className="border-blue-500/20">
+        <Card className="border-blue-500/20 animate-slide-in-right">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <span className="text-blue-400">🔍</span>
@@ -166,28 +234,21 @@ export default function ComponentsDemo() {
             {/* Command Palette Demo */}
             <div className="space-y-3">
               <h4 className="text-lg font-semibold">Command Palette</h4>
-              <Command className="max-w-md">
-                <CommandInput placeholder="Type a command or search..." />
-                <CommandList>
-                  <CommandEmpty>No results found.</CommandEmpty>
-                  <CommandGroup heading="Suggestions">
-                    <CommandItem>Calendar</CommandItem>
-                    <CommandItem>Search Emoji</CommandItem>
-                    <CommandItem>Calculator</CommandItem>
-                  </CommandGroup>
-                  <CommandGroup heading="Settings">
-                    <CommandItem>Profile</CommandItem>
-                    <CommandItem>Billing</CommandItem>
-                    <CommandItem>Settings</CommandItem>
-                  </CommandGroup>
-                </CommandList>
-              </Command>
+              <div className="bg-gray-900/50 p-4 rounded-lg border border-gray-700">
+                <p className="text-sm text-gray-400 mb-4">
+                  Try typing "calc", "theme", or "settings" to see the search in action!
+                </p>
+                <CommandPalette
+                  placeholder="Type a command or search..."
+                  items={commandPaletteItems}
+                />
+              </div>
             </div>
           </CardContent>
         </Card>
 
         {/* Interactive Components */}
-        <Card className="border-purple-500/20">
+        <Card className="border-purple-500/20 animate-slide-in-left">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <span className="text-purple-400">🎯</span>
