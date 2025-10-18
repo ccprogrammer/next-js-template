@@ -1,102 +1,141 @@
-import Image from "next/image";
+'use client'
+
+import Link from "next/link";
+import { ArrowRight, CheckCircle, Code, Palette, Zap, Shield, Layers } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { APP_CONFIG } from "@/constants";
+
+const features = [
+  {
+    icon: <Code className="h-6 w-6" />,
+    title: "Modern Architecture",
+    description: "Built with Next.js 15, TypeScript, and modern React patterns for optimal performance and developer experience.",
+  },
+  {
+    icon: <Palette className="h-6 w-6" />,
+    title: "Theme System",
+    description: "Complete light/dark/system theme support with smooth transitions and persistent user preferences.",
+  },
+  {
+    icon: <Zap className="h-6 w-6" />,
+    title: "State Management",
+    description: "Zustand for lightweight, type-safe state management with persistence and devtools support.",
+  },
+  {
+    icon: <Layers className="h-6 w-6" />,
+    title: "Component Library",
+    description: "Reusable UI components built with Radix UI primitives and styled with Tailwind CSS.",
+  },
+  {
+    icon: <Shield className="h-6 w-6" />,
+    title: "Type Safety",
+    description: "Full TypeScript support with strict configuration and comprehensive type definitions.",
+  },
+  {
+    icon: <CheckCircle className="h-6 w-6" />,
+    title: "Best Practices",
+    description: "Follows industry best practices for folder structure, naming conventions, and code organization.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="flex flex-col min-h-screen bg-black">
+      {/* Hero Section */}
+      <section className="container mx-auto px-4 py-16 md:py-24">
+        <div className="flex flex-col items-center text-center space-y-8">
+          <div className="space-y-4">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl text-white">
+              {APP_CONFIG.name}
+            </h1>
+            <p className="text-xl text-gray-400 max-w-2xl">
+              {APP_CONFIG.description}
+            </p>
+          </div>
+          
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button asChild size="lg">
+              <Link href="/todos">
+                Try Demo
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <Link href="https://github.com" target="_blank" rel="noopener noreferrer">
+                View on GitHub
+              </Link>
+            </Button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Features Section */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="text-center space-y-4 mb-12">
+          <h2 className="text-3xl font-bold tracking-tight text-white">Everything you need</h2>
+          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+            A complete Next.js template with modern tools and best practices built-in.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {features.map((feature, index) => (
+            <Card key={index} className="relative overflow-hidden">
+              <CardHeader>
+                <div className="flex items-center space-x-3">
+                  <div className="text-green-400 p-2 rounded-lg bg-gray-800 border border-gray-700">{feature.icon}</div>
+                  <CardTitle className="text-lg font-semibold text-white">{feature.title}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-base">
+                  {feature.description}
+                </CardDescription>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="container mx-auto px-4 py-16">
+        <Card className="text-center">
+          <CardHeader>
+            <CardTitle className="text-2xl">Ready to get started?</CardTitle>
+            <CardDescription className="text-lg">
+              Clone this template and start building your next great project.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild size="lg">
+              <Link href="/todos">
+                Explore the Demo
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-gray-800 py-8">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col items-center space-y-4 text-center text-sm text-gray-400">
+            <p>© 2024 {APP_CONFIG.name}. Built with Next.js and Tailwind CSS.</p>
+            <div className="flex space-x-4">
+              <Link href="https://nextjs.org" className="hover:text-green-400 transition-colors">
+                Next.js
+              </Link>
+              <Link href="https://tailwindcss.com" className="hover:text-green-400 transition-colors">
+                Tailwind CSS
+              </Link>
+              <Link href="https://zustand-demo.pmnd.rs" className="hover:text-green-400 transition-colors">
+                Zustand
+              </Link>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );
